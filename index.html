@@ -23,7 +23,6 @@ html,body{
   -webkit-text-size-adjust:100%;
 }
 
-/* CRT */
 body::before{
   content:'';position:fixed;inset:0;
   background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,65,0.018) 2px,rgba(0,255,65,0.018) 4px);
@@ -39,7 +38,6 @@ body::after{
 @keyframes crtFlicker{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1;}20%,22%,24%,55%{opacity:0.94;}}
 body{animation:crtFlicker 8s step-end infinite;}
 
-/* BG */
 #bgLayer{
   position:fixed;inset:0;z-index:0;
   background:radial-gradient(ellipse at 50% 40%, rgba(0,30,10,0.95) 0%, #000 100%);
@@ -54,7 +52,6 @@ body{animation:crtFlicker 8s step-end infinite;}
 }
 @keyframes gridPulse{0%,100%{opacity:0.5;}50%{opacity:1;}}
 
-/* VIGNETTE CORNERS */
 #corners{position:fixed;inset:0;z-index:2;pointer-events:none;}
 .corner{position:absolute;width:60px;height:60px;border-color:rgba(0,255,65,0.25);border-style:solid;}
 .c-tl{top:16px;left:16px;border-width:2px 0 0 2px;}
@@ -62,7 +59,6 @@ body{animation:crtFlicker 8s step-end infinite;}
 .c-bl{bottom:16px;left:16px;border-width:0 0 2px 2px;}
 .c-br{bottom:16px;right:16px;border-width:0 2px 2px 0;}
 
-/* SCANLINE MOVING */
 #scanLine{
   position:fixed;top:-100px;left:0;right:0;height:80px;z-index:3;pointer-events:none;
   background:linear-gradient(to bottom,transparent,rgba(0,255,65,0.04),transparent);
@@ -70,7 +66,6 @@ body{animation:crtFlicker 8s step-end infinite;}
 }
 @keyframes scanLineMove{0%{top:-100px;}100%{top:110%;}}
 
-/* MAIN */
 .container{
   position:relative;z-index:10;
   width:100%;height:100vh;
@@ -80,7 +75,6 @@ body{animation:crtFlicker 8s step-end infinite;}
   padding:16px;
 }
 
-/* TOP BAR */
 .top-bar{
   position:fixed;top:0;left:0;right:0;z-index:20;
   display:flex;justify-content:space-between;align-items:center;
@@ -95,7 +89,6 @@ body{animation:crtFlicker 8s step-end infinite;}
 .live-dot{color:var(--red);animation:blink 1s step-end infinite;}
 @keyframes blink{50%{opacity:0;}}
 
-/* LOGO */
 .logo-wrap{
   display:flex;flex-direction:column;align-items:center;gap:8px;
   animation:fadeInDown 1.2s ease forwards;
@@ -145,7 +138,6 @@ body{animation:crtFlicker 8s step-end infinite;}
   text-align:center;
 }
 
-/* DIVIDER */
 .divider{
   width:clamp(180px,40vw,300px);
   height:1px;
@@ -155,7 +147,6 @@ body{animation:crtFlicker 8s step-end infinite;}
 }
 @keyframes fadeIn{to{opacity:1;}}
 
-/* COUNTDOWN LABEL */
 .countdown-label{
   font-family:'Share Tech Mono',monospace;
   font-size:clamp(8px,2vw,10px);
@@ -166,7 +157,6 @@ body{animation:crtFlicker 8s step-end infinite;}
   opacity:0;
 }
 
-/* COUNTDOWN */
 .countdown{
   display:flex;gap:clamp(8px,2.5vw,20px);
   align-items:center;
@@ -174,9 +164,7 @@ body{animation:crtFlicker 8s step-end infinite;}
   opacity:0;
 }
 
-.unit{
-  display:flex;flex-direction:column;align-items:center;gap:4px;
-}
+.unit{display:flex;flex-direction:column;align-items:center;gap:4px;}
 
 .num{
   font-family:'VT323',monospace;
@@ -198,9 +186,7 @@ body{animation:crtFlicker 8s step-end infinite;}
   background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,255,65,0.02) 3px,rgba(0,255,65,0.02) 6px);
   pointer-events:none;
 }
-.num.tick{
-  animation:numTick 0.15s ease;
-}
+.num.tick{animation:numTick 0.15s ease;}
 @keyframes numTick{
   0%{transform:scale(1.05);text-shadow:0 0 30px rgba(0,255,65,0.9);}
   100%{transform:scale(1);text-shadow:0 0 20px rgba(0,255,65,0.5);}
@@ -224,7 +210,6 @@ body{animation:crtFlicker 8s step-end infinite;}
 }
 @keyframes sepBlink{50%{opacity:0.2;}}
 
-/* TARGET DATE */
 .target-date{
   font-family:'Share Tech Mono',monospace;
   font-size:clamp(9px,2.2vw,11px);
@@ -235,7 +220,6 @@ body{animation:crtFlicker 8s step-end infinite;}
   opacity:0;
 }
 
-/* BOTTOM MSG */
 .bottom-msg{
   font-family:'Cairo',sans-serif;
   font-size:clamp(11px,2.8vw,14px);
@@ -249,8 +233,15 @@ body{animation:crtFlicker 8s step-end infinite;}
 }
 
 /* DONE STATE */
-.done-msg{
+.done-wrap{
   display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  animation:fadeIn 1s ease forwards;
+}
+
+.done-msg{
   font-family:'VT323',monospace;
   font-size:clamp(28px,8vw,48px);
   color:var(--g);
@@ -260,7 +251,77 @@ body{animation:crtFlicker 8s step-end infinite;}
   animation:titleGlow 1.5s ease-in-out infinite;
 }
 
-/* PARTICLES */
+.launch-btns{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+
+.btn-game{
+  font-family:'VT323',monospace;
+  font-size:clamp(18px,5vw,26px);
+  letter-spacing:3px;
+  padding:12px 32px;
+  border:2px solid var(--g);
+  color:var(--g);
+  background:rgba(0,255,65,0.08);
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+  text-align:center;
+  transition:all 0.2s;
+  position:relative;
+  overflow:hidden;
+}
+.btn-game::before{
+  content:'';position:absolute;inset:0;
+  background:rgba(0,255,65,0);
+  transition:background 0.2s;
+}
+.btn-game:hover{
+  background:rgba(0,255,65,0.18);
+  text-shadow:0 0 20px rgba(0,255,65,0.9);
+  box-shadow:0 0 20px rgba(0,255,65,0.3);
+}
+
+.btn-apk{
+  font-family:'Share Tech Mono',monospace;
+  font-size:clamp(10px,2.5vw,13px);
+  letter-spacing:2px;
+  padding:10px 24px;
+  border:1px solid rgba(0,255,65,0.35);
+  color:rgba(0,255,65,0.6);
+  background:rgba(0,0,0,0.5);
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:all 0.2s;
+}
+.btn-apk:hover{
+  border-color:rgba(0,255,65,0.7);
+  color:var(--g);
+  box-shadow:0 0 12px rgba(0,255,65,0.2);
+}
+.btn-apk .icon{font-size:1.2em;}
+
+/* MUSIC BTN */
+#musicBtn{
+  position:fixed;bottom:16px;left:16px;z-index:30;
+  font-family:'Share Tech Mono',monospace;
+  font-size:9px;
+  letter-spacing:2px;
+  padding:6px 10px;
+  border:1px solid rgba(0,255,65,0.2);
+  color:rgba(0,255,65,0.3);
+  background:rgba(0,0,0,0.6);
+  cursor:pointer;
+  transition:all 0.2s;
+}
+#musicBtn:hover{color:var(--g);border-color:rgba(0,255,65,0.5);}
+
 .particle{
   position:fixed;
   width:2px;height:2px;
@@ -277,11 +338,12 @@ body{animation:crtFlicker 8s step-end infinite;}
   100%{transform:translateY(-100px) translateX(var(--drift));opacity:0;}
 }
 
-/* MOBILE */
 @media(max-width:480px){
   .countdown{gap:6px;}
   .num{min-width:clamp(60px,20vw,80px);padding:0 8px;}
   .corner{width:40px;height:40px;}
+  .launch-btns{width:90%;}
+  .btn-game,.btn-apk{width:100%;justify-content:center;}
 }
 </style>
 </head>
@@ -302,6 +364,8 @@ body{animation:crtFlicker 8s step-end infinite;}
   <span class="live-dot">● LIVE</span>
   <span id="clock">00:00:00</span>
 </div>
+
+<button id="musicBtn" onclick="toggleMusic()">♪ MUSIC: OFF</button>
 
 <div class="container">
 
@@ -337,11 +401,21 @@ body{animation:crtFlicker 8s step-end infinite;}
     </div>
   </div>
 
-  <div class="done-msg" id="doneMsg">
-    اللعبة متاحة الآن ▶
+  <!-- DONE STATE -->
+  <div class="done-wrap" id="doneWrap">
+    <div class="done-msg">اللعبة متاحة الآن ▶</div>
+    <div class="launch-btns">
+      <a class="btn-game" href="https://mogogo22.github.io/Who-I-am-/" target="_blank">
+        ▶ العب الآن على المتصفح
+      </a>
+      <a class="btn-apk" href="https://www.mediafire.com/file/9plzu1klsbu4n1h/WHO.apk/file">
+        <span class="icon">⬇</span> تحميل اللعبة على الهاتف (.APK) 32MB
+      </a>
+    </div>
   </div>
 
-  <div class="target-date">// TARGET: 01.06.2026 — 13:00 //</div>
+  <div class="target-date" id="targetDateEl">// TARGET: 08.06.2026 — 13:00 //</div>
+
   <div class="bottom-msg">
     استعد لليلة مش هتنساها<br>
     <span style="font-family:'Share Tech Mono',monospace;font-size:9px;color:rgba(0,255,65,0.25);letter-spacing:3px;">// متفتحش الباب لأي حد //</span>
@@ -354,96 +428,113 @@ body{animation:crtFlicker 8s step-end infinite;}
 </audio>
 
 <script>
-// CLOCK
+// ── CLOCK ──────────────────────────────────────────
 function updateClock(){
-  const n=new Date();
-  let h=n.getHours();
-  const m=String(n.getMinutes()).padStart(2,'0');
-  const s=String(n.getSeconds()).padStart(2,'0');
-  const ampm=h>=12?'م':'ص';
-  h=h%12||12;
-  document.getElementById('clock').textContent=`${String(h).padStart(2,'0')}:${m}:${s} ${ampm}`;
+  const n = new Date();
+  let h = n.getHours();
+  const m = String(n.getMinutes()).padStart(2,'0');
+  const s = String(n.getSeconds()).padStart(2,'0');
+  const ampm = h >= 12 ? 'م' : 'ص';
+  h = h % 12 || 12;
+  document.getElementById('clock').textContent =
+    `${String(h).padStart(2,'0')}:${m}:${s} ${ampm}`;
 }
-setInterval(updateClock,1000);updateClock();
+setInterval(updateClock, 1000);
+updateClock();
 
-// MUSIC
-let musicStarted=false;
-function startMusic(){
-  if(musicStarted)return;
-  musicStarted=true;
-  const audio=document.getElementById('bgMusic');
-  audio.volume=0;
-  audio.play().catch(()=>{});
-  let vol=0;
-  const fade=setInterval(()=>{
-    vol=Math.min(0.45,vol+0.01);
-    audio.volume=vol;
-    if(vol>=0.45)clearInterval(fade);
-  },80);
+// ── MUSIC ───────────────────────────────────────────
+const audio = document.getElementById('bgMusic');
+let musicOn = false;
+
+function toggleMusic(){
+  if(musicOn){
+    audio.pause();
+    musicOn = false;
+    document.getElementById('musicBtn').textContent = '♪ MUSIC: OFF';
+  } else {
+    audio.volume = 0.45;
+    audio.play().then(() => {
+      musicOn = true;
+      document.getElementById('musicBtn').textContent = '♪ MUSIC: ON';
+    }).catch(() => {
+      document.getElementById('musicBtn').textContent = '♪ NO FILE';
+    });
+  }
 }
-['click','touchstart','keydown'].forEach(e=>document.addEventListener(e,startMusic,{once:true}));
-// Auto-try after 1s
-setTimeout(()=>{
-  const audio=document.getElementById('bgMusic');
-  audio.volume=0.45;
-  audio.play().catch(()=>{});
-},1000);
 
-// COUNTDOWN
+// محاولة تشغيل تلقائي عند أول تفاعل
+function autoStart(){
+  if(!musicOn){
+    audio.volume = 0.45;
+    audio.play().then(() => {
+      musicOn = true;
+      document.getElementById('musicBtn').textContent = '♪ MUSIC: ON';
+    }).catch(()=>{});
+  }
+  document.removeEventListener('click', autoStart);
+  document.removeEventListener('touchstart', autoStart);
+  document.removeEventListener('keydown', autoStart);
+}
+document.addEventListener('click', autoStart);
+document.addEventListener('touchstart', autoStart);
+document.addEventListener('keydown', autoStart);
+
+// ── COUNTDOWN ───────────────────────────────────────
+// *** غيّر التاريخ ده للموعد الحقيقي ***
 const TARGET = new Date('2026-06-08T13:00:00');
 
-function pad(n){return String(Math.floor(n)).padStart(2,'0');}
+function pad(n){ return String(Math.floor(n)).padStart(2,'0'); }
 
-let prevVals={d:'',h:'',m:'',s:''};
+let prevVals = {d:'',h:'',m:'',s:''};
 
-function tick(el,val){
-  if(prevVals[el]!==val){
-    const e=document.getElementById(el);
-    e.classList.remove('tick');
-    void e.offsetWidth;
-    e.classList.add('tick');
-    prevVals[el]=val;
+function tick(id, val){
+  if(prevVals[id] !== val){
+    const el = document.getElementById(id);
+    el.classList.remove('tick');
+    void el.offsetWidth;
+    el.classList.add('tick');
+    prevVals[id] = val;
   }
-  document.getElementById(el).textContent=val;
+  document.getElementById(id).textContent = val;
 }
 
 function updateCountdown(){
-  const now=new Date();
-  const diff=TARGET-now;
+  const now  = new Date();
+  const diff = TARGET - now;
 
-  if(diff<=0){
-    document.getElementById('countdown').style.display='none';
-    document.getElementById('doneMsg').style.display='block';
+  if(diff <= 0){
+    document.getElementById('countdown').style.display    = 'none';
+    document.getElementById('targetDateEl').style.display = 'none';
+    document.getElementById('doneWrap').style.display     = 'flex';
     return;
   }
 
-  const days=Math.floor(diff/(1000*60*60*24));
-  const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
-  const mins=Math.floor((diff%(1000*60*60))/(1000*60));
-  const secs=Math.floor((diff%(1000*60))/1000);
+  const days  = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const mins  = Math.floor((diff % (1000*60*60))    / (1000*60));
+  const secs  = Math.floor((diff % (1000*60))       / 1000);
 
-  tick('d',pad(days));
-  tick('h',pad(hours));
-  tick('m',pad(mins));
-  tick('s',pad(secs));
+  tick('d', pad(days));
+  tick('h', pad(hours));
+  tick('m', pad(mins));
+  tick('s', pad(secs));
 }
 
 updateCountdown();
-setInterval(updateCountdown,1000);
+setInterval(updateCountdown, 1000);
 
-// PARTICLES
+// ── PARTICLES ────────────────────────────────────────
 function spawnParticle(){
-  const p=document.createElement('div');
-  p.className='particle';
-  const x=Math.random()*100;
-  const dur=8+Math.random()*12;
-  const drift=(Math.random()*60-30)+'px';
-  p.style.cssText=`left:${x}%;--drift:${drift};animation-duration:${dur}s;animation-delay:${Math.random()*-10}s;`;
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const dur   = 8 + Math.random() * 12;
+  const drift = (Math.random() * 60 - 30) + 'px';
+  p.style.cssText = `left:${Math.random()*100}%;--drift:${drift};animation-duration:${dur}s;animation-delay:${Math.random()*-10}s;`;
   document.body.appendChild(p);
-  setTimeout(()=>p.remove(),dur*1000+2000);
+  setTimeout(() => p.remove(), dur * 1000 + 2000);
 }
-for(let i=0;i<20;i++)setTimeout(spawnParticle,i*400);
-setInterval(spawnParticle,1500);
+for(let i = 0; i < 20; i++) setTimeout(spawnParticle, i * 400);
+setInterval(spawnParticle, 1500);
 </script>
 </body>
 </html>
